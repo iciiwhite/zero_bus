@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 184" width="1200" height="184">
+  <style>
+    .bg { fill: #FFFFFF; }
+    .grotesk { font-family: 'Space Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace; }
+    .k { font-size: 10px; font-weight: 700; letter-spacing: 2px; fill: #666666; }
+    .v { font-size: 19px; font-weight: 700; letter-spacing: -0.4px; fill: #0A0A0A; }
+    @keyframes blinkSq {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    .sq1 { animation: blinkSq 3.0s ease-in-out 0.0s infinite; }
+    .sq2 { animation: blinkSq 3.0s ease-in-out 0.5s infinite; }
+    .sq3 { animation: blinkSq 3.0s ease-in-out 1.0s infinite; }
+    .sq4 { animation: blinkSq 3.0s ease-in-out 1.5s infinite; }
+    .sq5 { animation: blinkSq 3.0s ease-in-out 2.0s infinite; }
+    .sq6 { animation: blinkSq 3.0s ease-in-out 2.5s infinite; }
+  </style>
+
+  <rect width="1200" height="184" class="bg" />
+  <rect x="0.75" y="0.75" width="1198.5" height="182.5" fill="none" stroke="#0A0A0A" stroke-width="1.5" />
+
+  <line x1="0" y1="92" x2="1200" y2="92" stroke="#0A0A0A" stroke-width="1" />
+  <line x1="400" y1="0" x2="400" y2="184" stroke="#0A0A0A" stroke-width="1" />
+  <line x1="800" y1="0" x2="800" y2="184" stroke="#0A0A0A" stroke-width="1" />
+
+  <rect x="30" y="26" width="8" height="8" fill="#00A86B" class="sq1" />
+  <text x="48" y="34" class="mono k">ARCHITECTURE</text>
+  <text x="30" y="66" class="grotesk v">x86-64 VT-x / ARM TrustZone</text>
+
+  <rect x="430" y="26" width="8" height="8" fill="#00A86B" class="sq2" />
+  <text x="448" y="34" class="mono k">RUNTIME</text>
+  <text x="430" y="66" class="grotesk v">Erlang / OTP 25+</text>
+
+  <rect x="830" y="26" width="8" height="8" fill="#00A86B" class="sq3" />
+  <text x="848" y="34" class="mono k">NATIVE TOOLCHAIN</text>
+  <text x="830" y="66" class="grotesk v">NASM + GCC / Clang (C++17)</text>
+
+  <rect x="30" y="118" width="8" height="8" fill="#00A86B" class="sq4" />
+  <text x="48" y="126" class="mono k">OPERATING SYSTEM</text>
+  <text x="30" y="158" class="grotesk v">Linux with kernel headers</text>
+
+  <rect x="430" y="118" width="8" height="8" fill="#00A86B" class="sq5" />
+  <text x="448" y="126" class="mono k">TRANSPORT MODEL</text>
+  <text x="430" y="158" class="grotesk v">Non-shareable isolation ring</text>
+
+  <rect x="830" y="118" width="8" height="8" fill="#00A86B" class="sq6" />
+  <text x="848" y="126" class="mono k">LICENSE</text>
+  <text x="830" y="158" class="grotesk v">See ./license</text>
+</svg>
