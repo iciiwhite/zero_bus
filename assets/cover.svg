@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 500" width="1200" height="500">
+  <style>
+    .paper { fill: #FAFAFA; }
+    .chamber { fill: #0A0A0A; }
+    .grotesk { font-family: 'Space Grotesk', 'Neue Haas Grotesk Display Pro', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace; }
+    .display { font-size: 136px; font-weight: 800; letter-spacing: -6px; fill: #0A0A0A; }
+    .lead { font-size: 20px; font-weight: 400; letter-spacing: -0.2px; fill: #333333; }
+    .tag { font-size: 10px; font-weight: 600; letter-spacing: 1.8px; fill: #0A0A0A; }
+    .tag-muted { font-size: 10px; font-weight: 500; letter-spacing: 1.8px; fill: #666666; }
+    .tag-light { font-size: 10px; font-weight: 600; letter-spacing: 1.8px; fill: #D4D4D4; }
+    .chip-bg { fill: #FFFFFF; stroke: #0A0A0A; stroke-width: 1; }
+
+    @keyframes spinCW {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes spinCCW {
+      from { transform: rotate(360deg); }
+      to { transform: rotate(0deg); }
+    }
+    @keyframes corePulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.12); opacity: 0.6; }
+    }
+    @keyframes ruleDraw {
+      from { stroke-dashoffset: 620; }
+      to { stroke-dashoffset: 0; }
+    }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes blinkLed {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.25; }
+    }
+    .ring-outer { transform-origin: 960px 250px; animation: spinCW 28s linear infinite; }
+    .ring-mid { transform-origin: 960px 250px; animation: spinCCW 18s linear infinite; }
+    .ring-inner { transform-origin: 960px 250px; animation: spinCW 11s linear infinite; }
+    .core-dot { transform-origin: 960px 250px; animation: corePulse 2.8s ease-in-out infinite; }
+    .rule-anim { stroke-dasharray: 620; animation: ruleDraw 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    .up-1 { animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    .up-2 { animation: fadeUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both; }
+    .led { animation: blinkLed 1.8s ease-in-out infinite; }
+  </style>
+
+  <defs>
+    <pattern id="dot-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#D8D8D4" />
+    </pattern>
+    <clipPath id="cover-clip">
+      <rect x="0" y="0" width="1200" height="500" />
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#cover-clip)">
+    <rect x="0" y="0" width="720" height="500" class="paper" />
+    <rect x="0" y="0" width="720" height="500" fill="url(#dot-grid)" opacity="0.7" />
+    <rect x="720" y="0" width="480" height="500" class="chamber" />
+
+    <rect x="44" y="34" width="10" height="10" fill="#00A86B" class="led" />
+    <text x="64" y="43" class="mono tag">ICIIZEROBUS / SPEC 00</text>
+    <text x="676" y="43" text-anchor="end" class="mono tag-muted">ZERO-TRUST IPC BUS</text>
+    <line x1="44" y1="64" x2="676" y2="64" stroke="#0A0A0A" stroke-width="1" />
+
+    <g class="up-1">
+      <text x="40" y="196" class="grotesk display">ZERO</text>
+      <text x="40" y="318" class="grotesk display">BUS<tspan fill="#00A86B">.</tspan></text>
+    </g>
+
+    <line x1="44" y1="348" x2="664" y2="348" stroke="#00A86B" stroke-width="3" class="rule-anim" />
+
+    <g class="up-2">
+      <text x="44" y="388" class="grotesk lead">Hardware-grade physical memory isolation</text>
+      <text x="44" y="414" class="grotesk lead">for Erlang actor-model IPC.</text>
+    </g>
+
+    <g transform="translate(44, 442)">
+      <rect x="0" y="0" width="106" height="28" class="chip-bg" />
+      <text x="53" y="18" text-anchor="middle" class="mono tag">VT-X / EPT</text>
+
+      <rect x="116" y="0" width="110" height="28" class="chip-bg" />
+      <text x="171" y="18" text-anchor="middle" class="mono tag">TRUSTZONE</text>
+
+      <rect x="236" y="0" width="102" height="28" class="chip-bg" />
+      <text x="287" y="18" text-anchor="middle" class="mono tag">OTP 25+</text>
+
+      <rect x="348" y="0" width="122" height="28" class="chip-bg" />
+      <text x="409" y="18" text-anchor="middle" class="mono tag">C++17 / NASM</text>
+
+      <rect x="480" y="0" width="104" height="28" fill="#0A0A0A" />
+      <text x="532" y="18" text-anchor="middle" class="mono" font-size="10" font-weight="600" letter-spacing="1.8" fill="#00C87D">LINUX</text>
+    </g>
+
+    <text x="752" y="43" class="mono tag-light">ISOLATION RING</text>
+    <text x="1168" y="43" text-anchor="end" class="mono" font-size="10" font-weight="600" letter-spacing="1.8" fill="#00C87D">ENCLAVE ACTIVE</text>
+    <line x1="752" y1="64" x2="1168" y2="64" stroke="#242424" stroke-width="1" />
+
+    <line x1="960" y1="86" x2="960" y2="414" stroke="#181818" stroke-width="1" />
+    <line x1="796" y1="250" x2="1124" y2="250" stroke="#181818" stroke-width="1" />
+
+    <g class="ring-outer">
+      <circle cx="960" cy="250" r="146" fill="none" stroke="#2A2A2A" stroke-width="1.5" />
+      <circle cx="960" cy="250" r="146" fill="none" stroke="#00C87D" stroke-width="3" stroke-dasharray="48 182 32 198 20 220" />
+      <circle cx="960" cy="104" r="5" fill="#FAFAFA" />
+      <circle cx="1106" cy="250" r="5" fill="#00C87D" />
+    </g>
+
+    <g class="ring-mid">
+      <circle cx="960" cy="250" r="102" fill="none" stroke="#363636" stroke-width="1" stroke-dasharray="6 6" />
+      <circle cx="960" cy="250" r="102" fill="none" stroke="#FAFAFA" stroke-width="2.5" stroke-dasharray="70 250 50 270" />
+      <rect x="955" y="143" width="10" height="10" fill="#00C87D" />
+    </g>
+
+    <g class="ring-inner">
+      <circle cx="960" cy="250" r="58" fill="none" stroke="#00A86B" stroke-width="2" stroke-dasharray="28 18" />
+      <circle cx="960" cy="192" r="4" fill="#FAFAFA" />
+      <circle cx="960" cy="308" r="4" fill="#00C87D" />
+    </g>
+
+    <circle cx="960" cy="250" r="24" fill="#0A0A0A" stroke="#00C87D" stroke-width="2" />
+    <circle cx="960" cy="250" r="8" fill="#00C87D" class="core-dot" />
+
+    <line x1="752" y1="432" x2="1168" y2="432" stroke="#242424" stroke-width="1" />
+    <circle cx="758" cy="456" r="4" fill="#FAFAFA" />
+    <text x="770" y="460" class="mono tag-light">OTP RING</text>
+    <circle cx="888" cy="456" r="4" fill="#00C87D" />
+    <text x="900" y="460" class="mono tag-light">NON-SHAREABLE BUS</text>
+    <text x="1168" y="460" text-anchor="end" class="mono" font-size="10" letter-spacing="1.6" fill="#737373">FIG. 00</text>
+
+    <line x1="720" y1="0" x2="720" y2="500" stroke="#0A0A0A" stroke-width="2" />
+    <rect x="0.75" y="0.75" width="1198.5" height="498.5" fill="none" stroke="#0A0A0A" stroke-width="1.5" />
+  </g>
+</svg>
