@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 200" width="1200" height="200">
+  <style>
+    .bg { fill: #0A0A0A; }
+    .grotesk { font-family: 'Space Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace; }
+    .headline { font-size: 36px; font-weight: 800; letter-spacing: -1.4px; fill: #FAFAFA; }
+    .meta { font-size: 11px; font-weight: 500; letter-spacing: 2px; fill: #888888; }
+    @keyframes targetSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes ledPulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+    .spinner { transform-origin: 1096px 100px; animation: targetSpin 14s linear infinite; }
+    .led { animation: ledPulse 2s ease-in-out infinite; }
+  </style>
+
+  <rect width="1200" height="200" class="bg" />
+  <rect x="0.75" y="0.75" width="1198.5" height="198.5" fill="none" stroke="#262626" stroke-width="1.5" />
+
+  <rect x="44" y="48" width="10" height="10" fill="#00C87D" class="led" />
+  <text x="64" y="57" class="mono" font-size="10" font-weight="700" letter-spacing="2" fill="#00C87D">HARDWARE-GRADE IPC</text>
+
+  <text x="44" y="110" class="grotesk headline">Physical isolation. Zero implicit trust.</text>
+
+  <line x1="44" y1="138" x2="960" y2="138" stroke="#242424" stroke-width="1" />
+  <text x="44" y="166" class="mono meta">GITHUB.COM / ICIIWHITE / ZERO_BUS   ·   ERLANG/OTP + VT-X / TRUSTZONE</text>
+
+  <g class="spinner">
+    <circle cx="1096" cy="100" r="56" fill="none" stroke="#262626" stroke-width="1.5" />
+    <circle cx="1096" cy="100" r="56" fill="none" stroke="#00C87D" stroke-width="2.5" stroke-dasharray="28 60" />
+    <line x1="1096" y1="30" x2="1096" y2="54" stroke="#FAFAFA" stroke-width="1.5" />
+    <line x1="1096" y1="146" x2="1096" y2="170" stroke="#FAFAFA" stroke-width="1.5" />
+    <line x1="1026" y1="100" x2="1050" y2="100" stroke="#FAFAFA" stroke-width="1.5" />
+    <line x1="1142" y1="100" x2="1166" y2="100" stroke="#FAFAFA" stroke-width="1.5" />
+  </g>
+  <circle cx="1096" cy="100" r="6" fill="#00C87D" />
+</svg>
