@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 370" width="1200" height="370">
+  <style>
+    .bg { fill: #FAFAFA; }
+    .grotesk { font-family: 'Space Grotesk', 'Helvetica Neue', Helvetica, Arial, sans-serif; }
+    .mono { font-family: 'JetBrains Mono', 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace; }
+    .hdr { font-size: 11px; font-weight: 700; letter-spacing: 2px; fill: #0A0A0A; }
+    .hdr-m { font-size: 11px; font-weight: 500; letter-spacing: 2px; fill: #666666; }
+    .box-title { font-size: 26px; font-weight: 800; letter-spacing: -0.8px; fill: #0A0A0A; }
+    .box-sub { font-size: 11px; font-weight: 500; letter-spacing: 1px; fill: #555555; }
+    .wall-lbl { font-size: 10px; font-weight: 700; letter-spacing: 2px; fill: #FFFFFF; }
+    .ok-lbl { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; fill: #007A4D; }
+    .deny-lbl { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; fill: #B91C1C; }
+
+    @keyframes frameSend {
+      0% { transform: translateX(0px); opacity: 0; }
+      10% { opacity: 1; }
+      88% { opacity: 1; }
+      100% { transform: translateX(508px); opacity: 0; }
+    }
+    @keyframes probeBlock {
+      0% { transform: translateX(0px); opacity: 0; }
+      15% { opacity: 1; }
+      46% { transform: translateX(190px); opacity: 1; }
+      58% { transform: translateX(166px); opacity: 1; }
+      78% { opacity: 0; }
+      100% { transform: translateX(0px); opacity: 0; }
+    }
+    @keyframes shieldPulse {
+      0%, 38%, 72%, 100% { opacity: 0.25; }
+      46%, 56% { opacity: 1; }
+    }
+    @keyframes dashMove {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    .msg-pkt { animation: frameSend 3.2s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+    .probe-pkt { animation: probeBlock 3.2s ease-in-out infinite; }
+    .shield-flash { animation: shieldPulse 3.2s ease-in-out infinite; }
+    .bus-dash { stroke-dasharray: 6 6; animation: dashMove 0.8s linear infinite; }
+  </style>
+
+  <defs>
+    <pattern id="wall-hatch" width="10" height="10" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="0" y2="10" stroke="#242424" stroke-width="2" />
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="370" class="bg" />
+  <rect x="0.75" y="0.75" width="1198.5" height="368.5" fill="none" stroke="#0A0A0A" stroke-width="1.5" />
+
+  <text x="40" y="40" class="mono hdr">FIG. 01 — PHYSICAL ENCLAVE ISOLATION</text>
+  <text x="1160" y="40" text-anchor="end" class="mono hdr-m">NON-SHAREABLE TRANSPORT MODEL</text>
+  <line x1="40" y1="58" x2="1160" y2="58" stroke="#0A0A0A" stroke-width="1" />
+
+  <g transform="translate(48, 96)">
+    <rect width="276" height="224" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5" />
+    <rect x="0" y="0" width="276" height="6" fill="#00A86B" />
+    <text x="24" y="40" class="mono" font-size="10" font-weight="700" letter-spacing="1.8" fill="#007A4D">NODE 01 / TRUSTED</text>
+    <text x="24" y="76" class="grotesk box-title">Enclave A</text>
+    <text x="24" y="102" class="mono box-sub">Isolated physical RAM</text>
+    <line x1="24" y1="120" x2="252" y2="120" stroke="#E5E5E0" stroke-width="1" />
+    <rect x="24" y="138" width="228" height="28" fill="#F4F4F1" stroke="#0A0A0A" stroke-width="1" />
+    <text x="36" y="156" class="mono" font-size="10" font-weight="600" fill="#0A0A0A">Erlang Actor Mailbox</text>
+    <rect x="24" y="178" width="228" height="26" fill="#0A0A0A" />
+    <text x="36" y="195" class="mono" font-size="10" fill="#00C87D">TX: Dedicated Ring Slot</text>
+  </g>
+
+  <g transform="translate(534, 84)">
+    <rect width="132" height="252" fill="#0A0A0A" />
+    <rect width="132" height="252" fill="url(#wall-hatch)" />
+    <line x1="0" y1="0" x2="0" y2="252" stroke="#00A86B" stroke-width="2" />
+    <line x1="132" y1="0" x2="132" y2="252" stroke="#00A86B" stroke-width="2" />
+    <rect x="14" y="20" width="104" height="24" fill="#0A0A0A" stroke="#00C87D" stroke-width="1" />
+    <text x="66" y="36" text-anchor="middle" class="mono wall-lbl">HYPERVISOR</text>
+    <text x="66" y="216" text-anchor="middle" class="mono" font-size="9" letter-spacing="1.6" fill="#A3A3A3">INTEL VT-x</text>
+    <text x="66" y="232" text-anchor="middle" class="mono" font-size="9" letter-spacing="1.6" fill="#00C87D">EPT / TRUSTZONE</text>
+  </g>
+
+  <rect x="324" y="156" width="552" height="32" fill="#E8F6F0" stroke="#00A86B" stroke-width="1.5" />
+  <line x1="332" y1="172" x2="868" y2="172" stroke="#00A86B" stroke-width="2" class="bus-dash" />
+  <rect x="330" y="164" width="32" height="16" fill="#00A86B" class="msg-pkt" />
+  <text x="600" y="146" text-anchor="middle" class="mono ok-lbl">DEDICATED NON-SHAREABLE IPC CHANNEL  //  VERIFIED</text>
+
+  <line x1="324" y1="264" x2="526" y2="264" stroke="#B91C1C" stroke-width="1.5" stroke-dasharray="4 4" />
+  <circle cx="332" cy="264" r="5" fill="#B91C1C" class="probe-pkt" />
+  <rect x="526" y="246" width="8" height="36" fill="#B91C1C" class="shield-flash" />
+  <text x="425" y="294" text-anchor="middle" class="mono deny-lbl">CROSS-READ DENIED</text>
+  <text x="772" y="268" text-anchor="middle" class="mono" font-size="10" letter-spacing="1.2" fill="#666666">NO SHARED MEMORY EXPOSURE</text>
+
+  <g transform="translate(876, 96)">
+    <rect width="276" height="224" fill="#FFFFFF" stroke="#0A0A0A" stroke-width="1.5" />
+    <rect x="0" y="0" width="276" height="6" fill="#0A0A0A" />
+    <text x="24" y="40" class="mono" font-size="10" font-weight="700" letter-spacing="1.8" fill="#007A4D">NODE 02 / TRUSTED</text>
+    <text x="24" y="76" class="grotesk box-title">Enclave B</text>
+    <text x="24" y="102" class="mono box-sub">Isolated physical RAM</text>
+    <line x1="24" y1="120" x2="252" y2="120" stroke="#E5E5E0" stroke-width="1" />
+    <rect x="24" y="138" width="228" height="28" fill="#F4F4F1" stroke="#0A0A0A" stroke-width="1" />
+    <text x="36" y="156" class="mono" font-size="10" font-weight="600" fill="#0A0A0A">Erlang Actor Mailbox</text>
+    <rect x="24" y="178" width="228" height="26" fill="#0A0A0A" />
+    <text x="36" y="195" class="mono" font-size="10" fill="#00C87D">RX: Dedicated Ring Slot</text>
+  </g>
+</svg>
